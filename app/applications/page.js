@@ -6,9 +6,9 @@ import { og } from '@/lib/site'
 export const metadata = {
   title: 'Nos applications de gestion',
   description:
-    'Cheptelio (élevage), Maquis360 (maquis), Quinca360 (quincailleries), Amicalo (associations) et MonArche (églises) : nos applications de gestion.',
+    'Nos applications de gestion par métier : élevage, plantations, maquis, quincailleries, hôtels, écoles, salles de sport, couture, véhicules, associations et églises.',
   alternates: { canonical: '/applications' },
-  openGraph: og({ title: 'Nos applications de gestion', description: 'Cheptelio (élevage), Maquis360 (maquis), Quinca360 (quincailleries), Amicalo (associations) et MonArche (églises) : nos applications de gestion.', path: '/applications' }),
+  openGraph: og({ title: 'Nos applications de gestion', description: 'Nos applications de gestion par métier : élevage, plantations, maquis, quincailleries, hôtels, écoles, salles de sport, couture, véhicules, associations et églises.', path: '/applications' }),
 }
 
 export default function Applications() {

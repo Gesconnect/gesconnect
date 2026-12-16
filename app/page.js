@@ -36,7 +36,7 @@ const PRO = [
 
 export default function Home() {
   const guides = GUIDES.filter((g) => g.published).slice(0, 2)
-  const items = APPS.map((a) => ({ key: a.slug, name: a.name, short: a.short, icon: a.icon }))
+  const items = APPS.map((a) => ({ key: a.slug, name: a.name, short: a.short, icon: a.icon, domain: a.domain }))
   const faqLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',

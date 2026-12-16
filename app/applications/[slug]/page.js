@@ -45,7 +45,7 @@ export default function ProductPage({ params }) {
       mainEntityOfPage: url,
       description: app.metaDescription,
       applicationCategory: 'BusinessApplication',
-      operatingSystem: app.offline ? 'Android, navigateur web' : 'Navigateur web (téléphone, tablette, ordinateur)',
+      operatingSystem: app.os || (app.offline ? 'Android, navigateur web' : 'Navigateur web (téléphone, tablette, ordinateur)'),
       inLanguage: 'fr',
       image: `${SITE.url}${app.icon}`,
       publisher: { '@id': `${SITE.url}/#organisation` },

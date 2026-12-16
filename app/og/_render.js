@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { ImageResponse } from 'next/og'
-import { getApp } from '@/lib/apps'
+import { APPS, getApp } from '@/lib/apps'
 
 // Images d'aperçu (WhatsApp, Facebook, LinkedIn…) générées à partir du contenu de chaque page.
 // Format standard : 1200 × 630. Les images sont fabriquées une fois, au moment de la mise en ligne.
@@ -55,7 +55,7 @@ function Brand({ logo, color = '#FFFFFF', extra }) {
 // Accueil et pages générales : fond nuit, slogan, les icônes des applications.
 export async function siteImage() {
   const logo = await dataUri('logo-g.png')
-  const icons = await Promise.all(['cheptelio', 'maquis360', 'quinca360', 'amicalo', 'monarche'].map((n) => dataUri(`${n}.png`)))
+  const icons = await Promise.all(APPS.map((a) => dataUri(`${a.slug}.png`)))
   return render(
     <div style={{ ...frame, color: '#FFFFFF', backgroundColor: '#0A1628', backgroundImage: 'radial-gradient(circle at 85% 20%, rgba(34,197,94,0.24), rgba(10,22,40,0) 55%)' }}>
       <Brand logo={logo} />
@@ -69,7 +69,7 @@ export async function siteImage() {
       <div style={foot}>
         <div style={{ display: 'flex' }}>
           {icons.map((src) => (
-            <img key={src.slice(-24)} src={src} width={76} height={76} style={{ borderRadius: 20, marginRight: 16 }} />
+            <img key={src.slice(-24)} src={src} width={58} height={58} style={{ borderRadius: 15, marginRight: 10 }} />
           ))}
         </div>
         <span style={{ color: '#C3CFE2' }}>gesconnect.com</span>

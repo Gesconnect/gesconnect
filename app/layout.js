@@ -40,7 +40,7 @@ export const metadata = {
     template: '%s | Gesconnect',
   },
   description:
-    'Studio tech ivoirien : applications de gestion pensées pour le téléphone, payables en Mobile Money. Cheptelio, Maquis360, Quinca360, Amicalo, MonArche.',
+    'Studio tech ivoirien : applications de gestion pensées pour le téléphone, payables en Mobile Money. Élevage, plantations, maquis, quincailleries, hôtels, écoles, salles de sport, couture, véhicules, associations et églises.',
   applicationName: 'Gesconnect',
   alternates: { canonical: '/' },
   openGraph: og({

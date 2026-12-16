@@ -27,6 +27,31 @@ function BarIcon({ kind }) {
   )
 }
 
+// Barre d'état du téléphone et de la tablette (heure, réseau, batterie), barre du navigateur sur l'ordinateur.
+function StatusBar({ device }) {
+  return (
+    <div className="scr__status" aria-hidden="true">
+      <span>9:41</span>
+      <span className="scr__sys">
+        {device === 'phone' ? (
+          <svg width="16" height="10" viewBox="0 0 16 10" fill="currentColor"><rect x="0" y="7" width="3" height="3" rx="1" /><rect x="4.3" y="5" width="3" height="5" rx="1" /><rect x="8.6" y="2.5" width="3" height="7.5" rx="1" /><rect x="12.9" y="0" width="3" height="10" rx="1" /></svg>
+        ) : null}
+        <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor"><path d="M7 2.2c2 0 3.8.8 5.1 2.1l1-1A8.6 8.6 0 0 0 7 .8 8.6 8.6 0 0 0 .9 3.3l1 1A7.2 7.2 0 0 1 7 2.2zm0 2.9c1.2 0 2.3.5 3.1 1.3l1-1A5.8 5.8 0 0 0 7 3.7a5.8 5.8 0 0 0-4.1 1.7l1 1A4.4 4.4 0 0 1 7 5.1zm0 2.8c.5 0 .9.2 1.2.5L7 9.6 5.8 8.4c.3-.3.7-.5 1.2-.5z" /></svg>
+        <i className="scr__bat"><b /></i>
+      </span>
+    </div>
+  )
+}
+
+function Chrome({ url }) {
+  return (
+    <div className="scr__chrome" aria-hidden="true">
+      <i /><i /><i />
+      <span><svg width="8" height="9" viewBox="0 0 8 10" fill="currentColor"><path d="M1.5 4.5V3a2.5 2.5 0 0 1 5 0v1.5H7a1 1 0 0 1 1 1V9a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1h.5zm1.2 0h2.6V3a1.3 1.3 0 0 0-2.6 0v1.5z" /></svg>{url}</span>
+    </div>
+  )
+}
+
 export default function HomeHero({ items }) {
   const [key, setKey] = useState('general')
   const [step, setStep] = useState(0)
@@ -34,6 +59,8 @@ export default function HomeHero({ items }) {
   const m = METIERS[key]
   const rows = m.rows || []
   const icons = Object.fromEntries(items.map((i) => [i.key, i.icon]))
+  const domains = Object.fromEntries(items.map((i) => [i.key, i.domain]))
+  const url = domains[key] || 'gesconnect.com'
 
   // La démo avance toute seule, une ligne toutes les 0,9 s (tout d'un coup si l'appareil demande moins d'animations).
   useEffect(() => {
@@ -68,6 +95,7 @@ export default function HomeHero({ items }) {
     if (key === 'general') {
       return (
         <div className={`scr scr--${device} scr--home`}>
+          {device === 'laptop' ? <Chrome url={url} /> : <StatusBar device={device} />}
           <p className="scr__hello">Bonsoir</p>
           <p className="scr__title">Vos applications</p>
           <div className="scr__apps">
@@ -88,6 +116,7 @@ export default function HomeHero({ items }) {
     }
     return (
       <div className={`scr scr--${device} scr--demo`} style={{ background: screen.bg, color: screen.ink }}>
+        {device === 'laptop' ? <Chrome url={url} /> : <StatusBar device={device} />}
         <div className="scr__head">
           <button type="button" className="scr__back" onClick={goHome} aria-label="Revenir à toutes les applications" tabIndex={device === 'phone' ? 0 : -1}>
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
@@ -143,10 +172,9 @@ export default function HomeHero({ items }) {
               {/* Ordinateur portable et tablette : grand écran seulement. Ils affichent le même écran que le téléphone. */}
               <div className="mb" aria-hidden="true">
                 <div className="mb__lid">
-                  <i className="mb__cam" />
+                  <i className="mb__notch" />
                   <div className="mb__screen">{screenFor('laptop')}</div>
                 </div>
-                <div className="mb__hinge" />
                 <div className="mb__base"><i /></div>
               </div>
               <div className="tab" aria-hidden="true">
@@ -154,8 +182,12 @@ export default function HomeHero({ items }) {
                 <div className="tab__screen">{screenFor('tablet')}</div>
               </div>
               <div className="ph">
-                <i className="ph__island" aria-hidden="true" />
-                <div className="ph__screen">{screenFor('phone')}</div>
+                <i className="ph__btn ph__btn--l" aria-hidden="true" />
+                <i className="ph__btn ph__btn--r" aria-hidden="true" />
+                <div className="ph__glass">
+                  <i className="ph__island" aria-hidden="true" />
+                  <div className="ph__screen">{screenFor('phone')}</div>
+                </div>
               </div>
             </div>
           </div>

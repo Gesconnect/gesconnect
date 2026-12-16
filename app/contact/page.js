@@ -6,9 +6,9 @@ import { APPS } from '@/lib/apps'
 export const metadata = {
   title: 'Contact et démonstration gratuite',
   description:
-    'Demandez une démonstration gratuite de Cheptelio, Maquis360, Quinca360, Amicalo ou MonArche, ou parlez-nous de votre projet. Réponse rapide sur WhatsApp.',
+    'Demandez une démonstration gratuite de nos applications de gestion, ou parlez-nous de votre projet. Réponse rapide sur WhatsApp.',
   alternates: { canonical: '/contact' },
-  openGraph: og({ title: 'Contact et démonstration gratuite', description: 'Demandez une démonstration gratuite de Cheptelio, Maquis360, Quinca360, Amicalo ou MonArche, ou parlez-nous de votre projet. Réponse rapide sur WhatsApp.', path: '/contact' }),
+  openGraph: og({ title: 'Contact et démonstration gratuite', description: 'Demandez une démonstration gratuite de nos applications de gestion, ou parlez-nous de votre projet. Réponse rapide sur WhatsApp.', path: '/contact' }),
 }
 
 const SUBJECTS = [
