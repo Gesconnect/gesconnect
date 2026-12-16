@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation'
 import JsonLd from '@/components/site/JsonLd'
 import { APPS, getApp } from '@/lib/apps'
 import { SITE, appLink, waLink, og } from '@/lib/site'
+import { getMedia } from '@/lib/media'
+import AppReel from '@/components/site/AppReel'
 
 export function generateStaticParams() {
   return APPS.map((a) => ({ slug: a.slug }))
@@ -23,6 +25,7 @@ export default function ProductPage({ params }) {
   const app = getApp(params.slug)
   if (!app) notFound()
   const t = app.theme
+  const media = getMedia(app.slug)
   const p = app.phone
   const others = APPS.filter((a) => a.slug !== app.slug)
   const vars = {
@@ -133,6 +136,17 @@ export default function ProductPage({ params }) {
         </div>
       </section>
 
+      {media ? (
+        <section className="sec reel-sec" style={{ '--reel-bg': t.hero, '--reel-glow': t.glow, '--reel-kicker': t.kicker, '--reel-muted': t.muted, '--reel-ink': t.light ? t.light.ink : '#FFFFFF' }}>
+          <div className="wrap">
+            <p className="reel-sec__kicker">Les vrais écrans</p>
+            <h2 className="h2">Voyez {app.name} en vrai</h2>
+            <p className="reel-sec__lead">Les écrans de l’application, tels que vos équipes les utilisent, sur téléphone comme sur ordinateur.</p>
+            <AppReel name={app.name} {...media} />
+          </div>
+        </section>
+      ) : null}
+
       <section className="sec sec--white">
         <div className="wrap">
           <h2 className="h2">{app.dayTitle}</h2>
@@ -175,6 +189,14 @@ export default function ProductPage({ params }) {
       </section>
 
       <JsonLd data={jsonLd} />
+      {media ? (
+        <JsonLd data={{
+          '@context': 'https://schema.org', '@type': 'VideoObject',
+          name: `${app.name} en vidéo`, description: app.tagline,
+          thumbnailUrl: `${SITE.url}${media.poster}`, contentUrl: `${SITE.url}${media.video}`,
+          uploadDate: '2026-12-16', duration: 'PT14S', inLanguage: 'fr',
+        }} />
+      ) : null}
     </div>
   )
 }

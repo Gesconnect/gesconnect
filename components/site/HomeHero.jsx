@@ -55,6 +55,15 @@ function Chrome({ url }) {
 export default function HomeHero({ items }) {
   const [key, setKey] = useState('general')
   const [step, setStep] = useState(0)
+  // Ordinateur et tablette : dessinés seulement sur grand écran (un téléphone n'a pas à les préparer).
+  const [big, setBig] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1200px)')
+    const on = () => setBig(mq.matches)
+    on()
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
   const ref = useRef(null)
   const m = METIERS[key]
   const rows = m.rows || []
@@ -170,6 +179,7 @@ export default function HomeHero({ items }) {
           <div className="hx__vis">
             <div className="trio">
               {/* Ordinateur portable et tablette : grand écran seulement. Ils affichent le même écran que le téléphone. */}
+              {big ? (<>
               <div className="mb" aria-hidden="true">
                 <div className="mb__lid">
                   <i className="mb__notch" />
@@ -181,6 +191,7 @@ export default function HomeHero({ items }) {
                 <i className="tab__cam" />
                 <div className="tab__screen">{screenFor('tablet')}</div>
               </div>
+              </>) : null}
               <div className="ph">
                 <i className="ph__btn ph__btn--l" aria-hidden="true" />
                 <i className="ph__btn ph__btn--r" aria-hidden="true" />
