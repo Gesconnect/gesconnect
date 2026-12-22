@@ -97,7 +97,7 @@
     var conf = n(g(x.r, 'revenus.a_confirmer_nb'));
     if (conf > 0) raisons.push(pluriel(conf, 'paiement', 'paiements') + ' à confirmer');
     s = Math.max(0, s);
-    if (!raisons.length && n(g(x.r, 'clients.total')) === 0) return { score: s, etat: 'Pas encore de client', couleur: GRIS };
+    if (!raisons.length && n(g(x.r, 'clients.payants')) === 0 && n(g(x.r, 'essais.en_cours')) === 0) return { score: s, etat: 'Pas encore de client', couleur: GRIS };
     return { score: s, etat: raisons[0] || 'Tout va bien', couleur: raisons.length ? (s < 70 ? ROUGE : OR) : VERT };
   }
 
@@ -378,7 +378,8 @@
     $('grille-apps').innerHTML = liste.map(function (x, i) {
       var note = noteApp(x), r = x.r;
       var mois = n(g(r, 'revenus.mois')), prec = n(g(r, 'revenus.mois_prec'));
-      var tend = x.absent ? '' : prec > 0 ? (mois >= prec ? '▲ ' : '▼ ') + Math.abs(Math.round(100 * (mois - prec) / prec)) + ' %' : mois > 0 ? 'nouveau' : '—';
+      var ecart = prec > 0 ? Math.round(100 * (mois - prec) / prec) : 0;
+      var tend = x.absent ? '' : prec > 0 ? (ecart === 0 ? '=' : (ecart > 0 ? '▲ ' : '▼ ') + Math.abs(ecart) + ' %') : mois > 0 ? 'nouveau' : '—';
       var tc = tend.charAt(0) === '▲' || tend === 'nouveau' ? VERT : tend.charAt(0) === '▼' ? ROUGE : GRIS;
       var sc = note.score == null ? GRIS : note.score >= 85 ? VERT : note.score >= 70 ? OR : ROUGE;
       var payants = n(g(r, 'clients.payants')), essais = n(g(r, 'essais.en_cours')), total = n(g(r, 'clients.total'));
