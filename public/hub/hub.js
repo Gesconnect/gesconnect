@@ -274,7 +274,7 @@
       var html = '<button type="button" class="ligne-dec' + (i === 0 ? ' chaud' : '') + '" data-groupe="' + gr.type + '" aria-expanded="' + ouvert + '" style="animation-delay:' + (0.05 * i).toFixed(2) + 's">' +
         '<span class="rang" style="background:' + teinte + ';color:' + d.couleur + '">' + (i + 1) + '</span>' +
         '<span class="dec-texte"><strong>' + esc(d.titre(gr.items.length)) + '</strong><span class="doux petit">' + esc(gr.detail) + '</span></span>' +
-        '<span class="dec-impact"><strong style="color:' + d.couleur + '">' + esc(impact) + '</strong><span class="doux" style="font-size:12px">' + esc(gr.total > 0 ? d.impact : d.impact) + '</span></span>' +
+        '<span class="dec-impact"><strong style="color:' + d.couleur + '">' + esc(impact) + '</strong><span class="doux" style="font-size:12px">' + esc(gr.total > 0 ? d.impact : 'concernée' + (impact.indexOf('apps') > -1 ? 's' : '')) + '</span></span>' +
         '<span class="btn' + (i === 0 ? ' chaud' : '') + '">' + (ouvert ? 'Fermer' : esc(d.action)) + '</span></button>';
       if (ouvert) {
         html += '<div class="dec-detail">' + gr.items.map(function (it) {
