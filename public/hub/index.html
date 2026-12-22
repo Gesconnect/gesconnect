@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#080D18">
+<title>Hub Gesconnect · Tableau de bord</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/hub/hub.css">
+</head>
+<body>
+
+<!-- Écran de chargement -->
+<div id="ecran-chargement" class="plein">
+  <div class="logo-g grand">G</div>
+  <p class="doux">Ouverture du Hub…</p>
+</div>
+
+<!-- Écran de connexion -->
+<div id="ecran-connexion" class="plein" hidden>
+  <form id="form-connexion" class="carte connexion" autocomplete="on">
+    <div class="marque">
+      <div class="logo-g">G</div>
+      <div><strong>Gesconnect</strong><span>Hub de pilotage</span></div>
+    </div>
+    <h1>Connexion</h1>
+    <p class="doux">Réservé à l'équipe Gesconnect.</p>
+    <label>Adresse e-mail<input id="c-email" type="email" name="email" autocomplete="username" required></label>
+    <label>Mot de passe<input id="c-mdp" type="password" name="password" autocomplete="current-password" required></label>
+    <p id="c-erreur" class="erreur" role="alert" hidden></p>
+    <button class="btn chaud large" type="submit">Se connecter</button>
+    <button id="c-oubli" class="lien" type="button">Mot de passe oublié ?</button>
+    <a class="lien" href="/hub?demo">Voir la démonstration (chiffres fictifs)</a>
+  </form>
+  <form id="form-nouveau-mdp" class="carte connexion" hidden>
+    <h1>Nouveau mot de passe</h1>
+    <label>Nouveau mot de passe (10 caractères ou plus)<input id="n-mdp" type="password" minlength="10" autocomplete="new-password" required></label>
+    <p id="n-erreur" class="erreur" role="alert" hidden></p>
+    <button class="btn chaud large" type="submit">Enregistrer</button>
+  </form>
+</div>
+
+<!-- Tableau de bord -->
+<div id="ecran-hub" hidden>
+  <aside class="barre">
+    <div class="marque">
+      <div class="logo-g">G</div>
+      <div><strong>Gesconnect</strong><span>Hub de pilotage</span></div>
+    </div>
+    <nav class="nav" aria-label="Rubriques du hub">
+      <a href="#tableau" class="on">Tableau de bord</a>
+      <a href="#decider">À décider <span id="nav-nb-decider" class="pastille" hidden></span></a>
+      <a href="#apps">Les 12 apps</a>
+      <a href="#clients">Clients et essais</a>
+      <a href="#usage">Usage</a>
+      <a href="#qualite">Qualité</a>
+      <a href="#reglages">Réglages</a>
+    </nav>
+    <div class="carte objectif-annee">
+      <span class="doux petit">Objectif de l'année</span>
+      <strong id="oa-objectif">—</strong>
+      <div class="jauge-ligne"><div id="oa-barre" class="hbar"></div></div>
+      <span id="oa-texte" class="doux petit">—</span>
+    </div>
+  </aside>
+
+  <main id="tableau">
+    <header class="entete">
+      <div>
+        <span class="direct"><span class="pulse"></span><span id="maj">—</span></span>
+        <h1 id="titre">Bonjour</h1>
+      </div>
+      <div class="entete-droite">
+        <span id="badge-demo" class="badge-demo" hidden>Chiffres fictifs · démonstration</span>
+        <button id="btn-actualiser" class="btn" type="button">Actualiser</button>
+        <button id="btn-deconnexion" class="btn" type="button">Se déconnecter</button>
+      </div>
+    </header>
+
+    <div class="rangee">
+      <section class="carte revenus" aria-labelledby="t-rev">
+        <div class="revenus-haut">
+          <div>
+            <h2 id="t-rev" class="titre-doux">Revenus du mois, toutes apps</h2>
+            <div class="chiffre-ligne"><span id="rev-mois" class="chiffre-geant">—</span><span id="rev-tendance" class="pilule"></span></div>
+            <span id="rev-prevision" class="doux petit"></span>
+          </div>
+          <div class="mini-chiffres">
+            <div><span class="doux petit">Mois dernier</span><strong id="rev-prec">—</strong></div>
+            <div><span class="doux petit">À confirmer</span><strong id="rev-confirmer" class="or">—</strong></div>
+            <div><span class="doux petit">Abonnements récurrents</span><strong id="rev-mrr">—</strong></div>
+          </div>
+        </div>
+        <div class="onglets" role="group" aria-label="Période du graphique">
+          <button class="btn mince" data-periode="6" type="button">6 mois</button>
+          <button class="btn mince on" data-periode="12" type="button">12 mois</button>
+        </div>
+        <div id="graph-revenus"></div>
+      </section>
+
+      <section class="carte objectif" aria-labelledby="t-obj">
+        <h2 id="t-obj" class="titre-doux">Objectif du mois</h2>
+        <div id="jauge"></div>
+        <span id="obj-texte" class="doux centre"></span>
+        <span id="obj-manque" class="or gras centre"></span>
+        <a class="btn" href="#reglages">Changer l'objectif</a>
+      </section>
+    </div>
+
+    <section id="kpis" class="grille-kpi" aria-label="Indicateurs"></section>
+
+    <div class="rangee">
+      <section id="decider" class="carte decider" aria-labelledby="t-dec">
+        <div class="section-tete">
+          <div>
+            <h2 id="t-dec">À décider maintenant</h2>
+            <span class="doux petit">Classé par ce que ça rapporte ou protège · touchez une ligne pour le détail</span>
+          </div>
+        </div>
+        <div id="liste-decider"></div>
+      </section>
+
+      <section class="carte repartition" aria-labelledby="t-mix">
+        <h2 id="t-mix">D'où viennent les revenus</h2>
+        <div id="donut"></div>
+        <div id="donut-legende" class="legende"></div>
+      </section>
+    </div>
+
+    <div class="rangee">
+      <section id="clients" class="carte entonnoir" aria-labelledby="t-fun">
+        <div>
+          <h2 id="t-fun">De la démo à l'abonnement</h2>
+          <span class="doux petit">90 derniers jours, toutes apps</span>
+        </div>
+        <div id="liste-entonnoir"></div>
+        <p id="entonnoir-conseil" class="or gras conseil"></p>
+      </section>
+
+      <section id="usage" class="carte chaleur" aria-labelledby="t-heat">
+        <div class="section-tete">
+          <div>
+            <h2 id="t-heat">Qui utilise vraiment, cette semaine</h2>
+            <span class="doux petit">Clients actifs par jour : plus c'est clair, plus c'est utilisé</span>
+          </div>
+          <div class="echelle">Peu <i style="background:rgba(245,165,36,.12)"></i><i style="background:rgba(245,165,36,.4)"></i><i style="background:rgba(245,165,36,.72)"></i><i style="background:#F5A524"></i> Beaucoup</div>
+        </div>
+        <div class="defile"><div id="grille-chaleur"></div></div>
+      </section>
+    </div>
+
+    <section id="apps" aria-labelledby="t-apps">
+      <div class="section-tete">
+        <h2 id="t-apps">Santé des 12 apps</h2>
+        <span class="doux petit">Note sur 100 : envoi à l'heure, erreurs, abonnements échus · chaque carte ouvre la console de l'app</span>
+      </div>
+      <div id="grille-apps" class="grille-apps"></div>
+    </section>
+
+    <section id="qualite" aria-labelledby="t-tech">
+      <h2 id="t-tech">Qualité</h2>
+      <div id="grille-tech" class="grille-tech"></div>
+    </section>
+
+    <section id="reglages" class="carte reglages" aria-labelledby="t-reg">
+      <h2 id="t-reg">Réglages</h2>
+      <form id="form-objectifs" class="objectifs">
+        <label>Objectif du mois (F CFA)<input id="r-mois" type="number" min="0" step="1000" inputmode="numeric"></label>
+        <label>Objectif de l'année (F CFA)<input id="r-annee" type="number" min="0" step="10000" inputmode="numeric"></label>
+        <button class="btn chaud" type="submit">Enregistrer</button>
+        <span id="r-message" class="doux petit" role="status"></span>
+      </form>
+      <h3>Liaison des apps</h3>
+      <div id="liste-liaisons" class="liaisons"></div>
+    </section>
+
+    <footer class="pied doux petit">Hub Gesconnect · les chiffres viennent du résumé que chaque app envoie toutes les heures.</footer>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="/hub/hub.js"></script>
+</body>
+</html>
