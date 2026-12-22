@@ -174,7 +174,10 @@
     var c3 = vals.slice(-4, -1), hausse = c3.length === 3 ? (c3[2] - c3[0]) / 2 : 0;
     var prevision = Math.max(R('revenus.mrr'), Math.round((vals[vals.length - 2] || 0) + hausse * 2));
     var suivant = MOIS[(new Date().getMonth() + 1) % 12];
-    $('rev-prevision').innerHTML = prevision > 0 ? 'Prévision pour ' + esc(suivant) + ' : <strong style="color:#E8ECF3">' + F(prevision) + '</strong> si le rythme continue' : 'Les revenus apparaîtront ici dès le premier paiement.';
+    var dejaRevenus = vals.some(function (v) { return v > 0; });
+    $('rev-prevision').innerHTML = prevision > 0
+      ? 'Prévision pour ' + esc(suivant) + ' : <strong style="color:#E8ECF3">' + F(prevision) + '</strong> si le rythme continue'
+      : dejaRevenus ? 'Pas encore assez de mois réguliers pour une prévision fiable.' : 'Les revenus apparaîtront ici dès le premier paiement.';
 
     // Objectif du mois
     var obj = n(etat.reglages.objectif_mois);
